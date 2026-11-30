@@ -17,6 +17,7 @@ Maze is a frontend thrift store website developed as a team academic project. It
 
 - HTML
 - CSS
+- JavaScript
 
 ## Project Pages
 
