@@ -36,3 +36,26 @@ Developed as a team academic project.
 ## Repository
 
 [View Maze on GitHub](https://github.com/maria-ankitha-louis/Maze)
+
+## Screenshots
+
+### Homepage
+![Maze Homepage](screenshots/home.png)
+
+### Explore Products
+![Explore](screenshots/explore.png)
+
+### Shopping Cart
+![Cart](screenshots/cart.png)
+
+### Wishlist
+![Wishlist](screenshots/wishlist.png)
+
+### Login and Signup
+![Login](screenshots/login.png)
+
+### Seller Page
+![Seller](screenshots/seller.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin_dashboard.png)
