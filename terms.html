@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - ThriftStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c3e50 0%, #667eea 100%);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .last-updated {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .toc h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .toc-item {
+            padding: 0.5rem 0;
+        }
+
+        .toc-item a {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toc-item a:hover {
+            color: #219a52;
+            text-decoration: underline;
+        }
+
+        .toc-item .toc-number {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Terms Sections */
+        .terms-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 2rem;
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f0f0f0;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title .section-number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .section-content {
+            color: #555;
+        }
+
+        .section-content p {
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .section-content h3 {
+            color: #2c3e50;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.3rem;
+        }
+
+        .section-content h4 {
+            color: #444;
+            margin: 1.2rem 0 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .section-content ul, .section-content ol {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        .section-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.7;
+        }
+
+        .section-content strong {
+            color: #2c3e50;
+        }
+
+        /* Highlight boxes */
+        .highlight-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .highlight-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #f39c12;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        /* Definition lists */
+        .definition-list {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .definition-item {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 0.8rem;
+        }
+
+        .definition-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .definition-term {
+            font-weight: 600;
+            min-width: 120px;
+            color: #667eea;
+        }
+
+        .definition-desc {
+            color: #666;
+        }
+
+        /* Table */
+        .terms-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .terms-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .terms-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .terms-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Agreement Footer */
+        .agreement-footer {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .agreement-footer p {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .agreement-footer .date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .accept-btn {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 1rem 0;
+            border: 2px solid transparent;
+        }
+
+        .accept-btn:hover {
+            background: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(39, 174, 96, 0.3);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            border: none;
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #219a52;
+            transform: translateY(-3px);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #2c3e50);
+            z-index: 1001;
+            transition: width 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-title .section-number {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .definition-item {
+                flex-direction: column;
+            }
+
+            .definition-term {
+                margin-bottom: 0.3rem;
+            }
+
+            .terms-table {
+                font-size: 0.9rem;
+            }
+
+            .terms-table th, .terms-table td {
+                padding: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem 4%;
+            }
+
+            .terms-section {
+                padding: 1.5rem;
+            }
+
+            .section-content ul, .section-content ol {
+                margin-left: 1rem;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .hero, .toc, .back-to-top, .progress-bar, .accept-btn {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 1rem;
+            }
+
+            .terms-section {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Terms of Service</h1>
+        <p>Please read these terms carefully before using ThriftStore</p>
+        <div class="last-updated">Last Updated: March 15, 2024</div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Table of Contents -->
+        <div class="toc">
+            <h2>📋 Table of Contents</h2>
+            <div class="toc-grid">
+                <div class="toc-item">
+                    <a href="#section1"><span class="toc-number">1.</span> Acceptance of Terms</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section2"><span class="toc-number">2.</span> Eligibility</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section3"><span class="toc-number">3.</span> Account Registration</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section4"><span class="toc-number">4.</span> Buying & Selling</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section5"><span class="toc-number">5.</span> Payments & Fees</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section6"><span class="toc-number">6.</span> Shipping & Delivery</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section7"><span class="toc-number">7.</span> Returns & Refunds</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section8"><span class="toc-number">8.</span> Prohibited Items</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section9"><span class="toc-number">9.</span> Intellectual Property</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section10"><span class="toc-number">10.</span> Privacy</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section11"><span class="toc-number">11.</span> Termination</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section12"><span class="toc-number">12.</span> Limitation of Liability</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section13"><span class="toc-number">13.</span> Indemnification</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section14"><span class="toc-number">14.</span> Governing Law</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section15"><span class="toc-number">15.</span> Changes to Terms</a>
+                </div>
+                <div class="toc-item">
+                    <a href="#section16"><span class="toc-number">16.</span> Contact Information</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: Acceptance of Terms -->
+        <section id="section1" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">1</span>
+                <h2>Acceptance of Terms</h2>
+            </div>
+            <div class="section-content">
+                <p>Welcome to ThriftStore. By accessing or using our platform, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any part of these terms, you may not use our services.</p>
+                
+                <div class="highlight-box">
+                    <p><strong>⚠️ Important:</strong> These terms form a legally binding agreement between you and ThriftStore. Please read them carefully.</p>
+                </div>
+
+                <p>ThriftStore reserves the right to modify these terms at any time. We will notify users of significant changes via email or through our platform. Continued use of the service after such modifications constitutes your acceptance of the updated terms.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Eligibility -->
+        <section id="section2" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">2</span>
+                <h2>Eligibility</h2>
+            </div>
+            <div class="section-content">
+                <p>To use ThriftStore, you must:</p>
+                <ul>
+                    <li>Be at least 18 years of age or have parental consent</li>
+                    <li>Have the legal capacity to enter into binding contracts</li>
+                    <li>Provide accurate and complete registration information</li>
+                    <li>Not be located in a country that is subject to trade sanctions</li>
+                    <li>Not have been previously suspended or removed from our platform</li>
+                </ul>
+
+                <div class="warning-box">
+                    <p><strong>For users under 18:</strong> If you are between 13 and 18 years old, you may use ThriftStore only under the supervision of a parent or legal guardian who agrees to be bound by these terms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Account Registration -->
+        <section id="section3" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">3</span>
+                <h2>Account Registration</h2>
+            </div>
+            <div class="section-content">
+                <h3>3.1 Account Creation</h3>
+                <p>To access certain features, you must create an account. You agree to:</p>
+                <ul>
+                    <li>Provide accurate, current, and complete information</li>
+                    <li>Maintain and promptly update your account information</li>
+                    <li>Keep your password secure and confidential</li>
+                    <li>Notify us immediately of any unauthorized account use</li>
+                </ul>
+
+                <h3>3.2 Account Responsibility</h3>
+                <p>You are solely responsible for all activities that occur under your account. ThriftStore is not liable for any loss or damage arising from unauthorized account use.</p>
+
+                <h3>3.3 Account Types</h3>
+                <div class="definition-list">
+                    <div class="definition-item">
+                        <span class="definition-term">Buyer Account</span>
+                        <span class="definition-desc">For purchasing items on the platform</span>
+                    </div>
+                    <div class="definition-item">
+                        <span class="definition-term">Seller Account</span>
+                        <span class="definition-desc">For listing and selling items (additional verification required)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Buying and Selling -->
+        <section id="section4" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">4</span>
+                <h2>Buying and Selling</h2>
+            </div>
+            <div class="section-content">
+                <h3>4.1 Buyer Obligations</h3>
+                <ul>
+                    <li>Ensure you have the right to purchase items in your jurisdiction</li>
+                    <li>Complete payment promptly for purchased items</li>
+                    <li>Provide accurate shipping information</li>
+                    <li>Inspect items upon delivery and report issues within the specified timeframe</li>
+                </ul>
+
+                <h3>4.2 Seller Obligations</h3>
+                <ul>
+                    <li>Provide accurate and honest descriptions of items</li>
+                    <li>Include clear photos showing actual condition</li>
+                    <li>Set fair and transparent prices</li>
+                    <li>Ship items promptly after sale</li>
+                    <li>Respond to buyer inquiries in a timely manner</li>
+                </ul>
+
+                <h3>4.3 Listing Requirements</h3>
+                <p>All listings must:</p>
+                <ul>
+                    <li>Be accurate and not misleading</li>
+                    <li>Include original photos of the actual item</li>
+                    <li>Clearly state the item's condition (New, Like New, Good, Fair)</li>
+                    <li>Specify any defects or flaws</li>
+                    <li>Include accurate measurements and sizing</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p><strong>💰 Commission:</strong> Sellers agree to pay a 10% commission on each successful sale. This fee is automatically deducted from the sale amount before payout.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Payments and Fees -->
+        <section id="section5" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">5</span>
+                <h2>Payments and Fees</h2>
+            </div>
+            <div class="section-content">
+                <h3>5.1 Payment Methods</h3>
+                <p>We accept the following payment methods:</p>
+                <ul>
+                    <li>Credit/Debit Cards (Visa, Mastercard, American Express)</li>
+                    <li>Net Banking</li>
+                    <li>UPI (Google Pay, PhonePe, etc.)</li>
+                    <li>Cash on Delivery (select locations only)</li>
+                </ul>
+
+                <h3>5.2 Fee Structure</h3>
+                <table class="terms-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Fee</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Buyer Transaction Fee</td>
+                            <td>No additional fee</td>
+                            <td>Only item price + shipping</td>
+                        </tr>
+                        <tr>
+                            <td>Seller Commission</td>
+                            <td>10% of sale price</td>
+                            <td>Deducted automatically</td>
+                        </tr>
+                        <tr>
+                            <td>Listing Fee</td>
+                            <td>Free</td>
+                            <td>No charge to list items</td>
+                        </tr>
+                        <tr>
+                            <td>Withdrawal Fee</td>
+                            <td>₹30 per withdrawal</td>
+                            <td>For bank transfers</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>5.3 Payment Processing</h3>
+                <p>All payments are processed securely through our payment partners. ThriftStore does not store your full payment information. By making a purchase, you authorize us to charge your selected payment method.</p>
+
+                <div class="warning-box">
+                    <p><strong>⚠️ Taxes:</strong> You are responsible for any applicable taxes, including GST, on your purchases or sales. ThriftStore may be required to collect and remit taxes in certain jurisdictions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Shipping and Delivery -->
+        <section id="section6" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">6</span>
+                <h2>Shipping and Delivery</h2>
+            </div>
+            <div class="section-content">
+                <h3>6.1 Shipping Responsibilities</h3>
+                <p><strong>Sellers must:</strong> Ship items within 2 business days of order confirmation and provide tracking information.</p>
+                <p><strong>Buyers must:</strong> Provide accurate shipping addresses. ThriftStore is not responsible for items delivered to incorrect addresses provided by buyers.</p>
+
+                <h3>6.2 Shipping Costs</h3>
+                <p>Shipping costs are calculated based on:</p>
+                <ul>
+                    <li>Item weight and dimensions</li>
+                    <li>Shipping distance</li>
+                    <li>Selected shipping method</li>
+                </ul>
+
+                <h3>6.3 Delivery Timeframes</h3>
+                <ul>
+                    <li><strong>Standard Shipping:</strong> 3-7 business days</li>
+                    <li><strong>Express Shipping:</strong> 1-3 business days (where available)</li>
+                </ul>
+
+                <h3>6.4 Lost or Damaged Shipments</h3>
+                <p>If your item is lost or damaged in transit, please contact us within 7 days of the expected delivery date. We'll work with you and the seller to resolve the issue.</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Returns and Refunds -->
+        <section id="section7" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">7</span>
+                <h2>Returns and Refunds</h2>
+            </div>
+            <div class="section-content">
+                <h3>7.1 Return Policy</h3>
+                <p>We offer a 7-day return policy from the date of delivery. To be eligible for a return:</p>
+                <ul>
+                    <li>Item must be unused and in original condition</li>
+                    <li>All tags must be attached</li>
+                    <li>Item must be returned in original packaging</li>
+                    <li>Return request must be initiated within 7 days</li>
+                </ul>
+
+                <h3>7.2 Non-Returnable Items</h3>
+                <ul>
+                    <li>Intimate apparel (lingerie, swimwear)</li>
+                    <li>Items marked as "final sale"</li>
+                    <li>Gift cards</li>
+                    <li>Items damaged by buyer</li>
+                </ul>
+
+                <h3>7.3 Refund Process</h3>
+                <p>Once we receive and inspect your return, we'll notify you of approval or rejection. Approved refunds will be processed within 5-7 business days to your original payment method.</p>
+
+                <div class="highlight-box">
+                    <p><strong>🔄 Return Shipping:</strong> Buyers are responsible for return shipping costs unless the item is defective or incorrect. In those cases, we'll provide a prepaid shipping label.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Prohibited Items -->
+        <section id="section8" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">8</span>
+                <h2>Prohibited Items</h2>
+            </div>
+            <div class="section-content">
+                <p>The following items are strictly prohibited on ThriftStore:</p>
+                <ul>
+                    <li>Counterfeit or replica items</li>
+                    <li>Illegal items or items promoting illegal activity</li>
+                    <li>Weapons, ammunition, or explosive materials</li>
+                    <li>Drugs, drug paraphernalia, or controlled substances</li>
+                    <li>Hazardous materials or chemicals</li>
+                    <li>Stolen goods</li>
+                    <li>Items with hate speech or discriminatory content</li>
+                    <li>Recalled or unsafe items</li>
+                    <li>Human remains or body parts</li>
+                    <li>Live animals or animal products</li>
+                </ul>
+
+                <div class="warning-box">
+                    <p><strong>🚫 Violations:</strong> Listing prohibited items will result in immediate account suspension and possible legal action. We cooperate fully with law enforcement in such matters.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Intellectual Property -->
+        <section id="section9" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">9</span>
+                <h2>Intellectual Property</h2>
+            </div>
+            <div class="section-content">
+                <h3>9.1 Our Content</h3>
+                <p>All content on ThriftStore, including logos, designs, text, graphics, software, and the platform itself, is owned by or licensed to ThriftStore and protected by copyright and other intellectual property laws.</p>
+
+                <h3>9.2 User Content</h3>
+                <p>By posting content (photos, descriptions, reviews) on ThriftStore, you grant us a non-exclusive, worldwide, royalty-free license to use, reproduce, and display that content to operate and improve our services. You retain ownership of your content.</p>
+
+                <h3>9.3 Copyright Infringement</h3>
+                <p>If you believe your copyright has been infringed, please contact us with the following information:</p>
+                <ul>
+                    <li>Description of the copyrighted work</li>
+                    <li>URL of the infringing content</li>
+                    <li>Your contact information</li>
+                    <li>A statement of good faith belief</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 10: Privacy -->
+        <section id="section10" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">10</span>
+                <h2>Privacy</h2>
+            </div>
+            <div class="section-content">
+                <p>Your privacy is important to us. Our Privacy Policy explains how we collect, use, and protect your personal information. By using ThriftStore, you consent to our data practices described in the Privacy Policy.</p>
+                <p><a href="privacy.html" style="color: #667eea;">Read our full Privacy Policy →</a></p>
+            </div>
+        </section>
+
+        <!-- Section 11: Termination -->
+        <section id="section11" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">11</span>
+                <h2>Termination</h2>
+            </div>
+            <div class="section-content">
+                <h3>11.1 Termination by You</h3>
+                <p>You may close your account at any time by contacting customer support. Any pending transactions must be completed before account closure.</p>
+
+                <h3>11.2 Termination by ThriftStore</h3>
+                <p>We reserve the right to suspend or terminate your account for:</p>
+                <ul>
+                    <li>Violation of these terms</li>
+                    <li>Fraudulent or illegal activity</li>
+                    <li>Abusive behavior toward other users or staff</li>
+                    <li>Extended inactivity</li>
+                    <li>At our discretion, with or without cause</li>
+                </ul>
+
+                <h3>11.3 Effect of Termination</h3>
+                <p>Upon termination, your right to use the platform ceases immediately. Outstanding fees remain payable, and certain provisions of these terms survive termination.</p>
+            </div>
+        </section>
+
+        <!-- Section 12: Limitation of Liability -->
+        <section id="section12" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">12</span>
+                <h2>Limitation of Liability</h2>
+            </div>
+            <div class="section-content">
+                <p>To the maximum extent permitted by law, ThriftStore shall not be liable for:</p>
+                <ul>
+                    <li>Indirect, incidental, or consequential damages</li>
+                    <li>Loss of profits, revenue, or data</li>
+                    <li>Damages from transactions between users</li>
+                    <li>Issues arising from third-party services</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <p><strong>💡 Our maximum liability:</strong> In any event, ThriftStore's total liability to you shall not exceed the amount you paid us in the 12 months preceding the claim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Indemnification -->
+        <section id="section13" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">13</span>
+                <h2>Indemnification</h2>
+            </div>
+            <div class="section-content">
+                <p>You agree to indemnify and hold harmless ThriftStore, its officers, employees, and agents from any claims, damages, losses, and expenses arising from:</p>
+                <ul>
+                    <li>Your use of the platform</li>
+                    <li>Your violation of these terms</li>
+                    <li>Your content or listings</li>
+                    <li>Your interactions with other users</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 14: Governing Law -->
+        <section id="section14" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">14</span>
+                <h2>Governing Law</h2>
+            </div>
+            <div class="section-content">
+                <p>These terms shall be governed by the laws of India. Any disputes arising under these terms shall be resolved in the courts of Mumbai, Maharashtra.</p>
+
+                <h3>14.1 Dispute Resolution</h3>
+                <p>Before filing any legal action, you agree to attempt to resolve disputes through informal negotiation or mediation. If a dispute cannot be resolved within 30 days, either party may pursue formal proceedings.</p>
+            </div>
+        </section>
+
+        <!-- Section 15: Changes to Terms -->
+        <section id="section15" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">15</span>
+                <h2>Changes to Terms</h2>
+            </div>
+            <div class="section-content">
+                <p>We may update these terms from time to time. When we do, we'll:</p>
+                <ul>
+                    <li>Post the updated terms on this page</li>
+                    <li>Update the "Last Updated" date</li>
+                    <li>Notify users of material changes via email</li>
+                </ul>
+                <p>Your continued use of ThriftStore after changes constitutes acceptance of the revised terms.</p>
+            </div>
+        </section>
+
+        <!-- Section 16: Contact Information -->
+        <section id="section16" class="terms-section">
+            <div class="section-title">
+                <span class="section-number">16</span>
+                <h2>Contact Information</h2>
+            </div>
+            <div class="section-content">
+                <p>If you have questions about these terms, please contact us:</p>
+                <ul style="list-style: none; margin-left: 0;">
+                    <li><strong>📧 Email:</strong> legal@thriftstore.com</li>
+                    <li><strong>📞 Phone:</strong> +91 98765 43210</li>
+                    <li><strong>📬 Mail:</strong> ThriftStore Legal Department, 123 Green Street, Mumbai - 400001, India</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Agreement Footer -->
+        <div class="agreement-footer">
+            <p>By using ThriftStore, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
+            <button class="accept-btn" onclick="acceptTerms()">I Accept These Terms</button>
+            <p class="date">Version 2.0 | Effective: March 15, 2024</p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()" id="backToTop">↑</button>
+
+    <script>
+        // Progress bar
+        window.onscroll = function() {
+            // Back to top button visibility
+            const backToTop = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Progress bar
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + "%";
+        };
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Accept terms
+        function acceptTerms() {
+            alert('Thank you for accepting our Terms of Service. You can now continue using ThriftStore.');
+            // You can redirect or store acceptance in localStorage
+            localStorage.setItem('termsAccepted', 'true');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Check if terms were previously accepted
+        window.addEventListener('load', function() {
+            const accepted = localStorage.getItem('termsAccepted');
+            if (accepted === 'true') {
+                const acceptBtn = document.querySelector('.accept-btn');
+                if (acceptBtn) {
+                    acceptBtn.textContent = '✓ Terms Accepted';
+                    acceptBtn.style.background = '#95a5a6';
+                    acceptBtn.disabled = true;
+                }
+            }
+        });
+
+        // Highlight current section in TOC
+        const sections = document.querySelectorAll('.terms-section');
+        const tocLinks = document.querySelectorAll('.toc-item a');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.style.fontWeight = 'normal';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.fontWeight = 'bold';
+                    link.style.color = '#667eea';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAZE - Explore Collections</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .sell-link {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Seller Products Banner */
+        .seller-banner {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            border-radius: 15px;
+            padding: 1rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .seller-banner i {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .seller-banner-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .seller-badge {
+            background: #ffd700;
+            color: #333;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 30px;
+            border: none;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-tab:hover,
+        .category-tab.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 35px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .seller-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+            box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
+        }
+
+        .shop-name {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            transition: bottom 0.3s;
+            z-index: 2;
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .action-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: #667eea;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-seller {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .product-seller i {
+            color: #ff6b6b;
+        }
+
+        .product-sizes {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .size-tag {
+            padding: 0.2rem 0.5rem;
+            background: #f0f0f0;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+
+        /* Empty State */
+        .no-products {
+            text-align: center;
+            padding: 4rem;
+            background: white;
+            border-radius: 15px;
+            grid-column: 1 / -1;
+        }
+
+        .no-products i {
+            font-size: 4rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .no-products h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .no-products p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .sell-now-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .sell-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s;
+            z-index: 3000;
+            border-left: 4px solid #4caf50;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            grid-column: 1 / -1;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .filter-section {
+                flex-direction: column;
+            }
+            
+            .filter-group {
+                width: 100%;
+            }
+            
+            .seller-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>MAZE</h1>
+                <span>where every turn finds treasure</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="explore.html" class="active">Explore</a>
+                <a href="sell.html" class="sell-link">
+                    <i class="fas fa-store"></i> Start Shop
+                </a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Explore Treasures</h1>
+
+        <!-- Seller Products Banner -->
+        <div class="seller-banner" id="sellerBanner" style="display: none;">
+            <div class="seller-banner-content">
+                <i class="fas fa-store"></i>
+                <div>
+                    <h3>✨ New from Sellers!</h3>
+                    <p id="sellerCount">0 products added by shop owners</p>
+                </div>
+            </div>
+            <div class="seller-badge">Shop Local</div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-tab active" onclick="filterByCategory('all')">All</button>
+            <button class="category-tab" onclick="filterByCategory('women')">Women</button>
+            <button class="category-tab" onclick="filterByCategory('men')">Men</button>
+            <button class="category-tab" onclick="filterByCategory('footwear')">Footwear</button>
+            <button class="category-tab" onclick="filterByCategory('accessories')">Accessories</button>
+            <button class="category-tab" onclick="filterByCategory('electronics')">Electronics</button>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-group">
+                <select id="shopFilter" onchange="applyFilters()">
+                    <option value="all">All Shops</option>
+                    <option value="maze">MAZE Collection</option>
+                    <option value="sellers">Seller Shops</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <select id="sortFilter" onchange="applyFilters()">
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="applyFilters()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p style="margin-top: 1rem; color: white;">Loading treasures...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample MAZE Collection Products
+        const mazeProducts = [
+            {
+                id: 1,
+                name: "Vintage Leather Jacket",
+                price: 1299,
+                category: "women",
+                subCategory: "jackets",
+                sizes: ["XS", "S", "M", "L"],
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 2,
+                name: "Classic Denim Jacket",
+                price: 899,
+                category: "women",
+                subCategory: "jackets",
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 3,
+                name: "Floral Summer Dress",
+                price: 699,
+                category: "women",
+                subCategory: "dresses",
+                sizes: ["XS", "S", "M"],
+                image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 4,
+                name: "Men's Casual Shirt",
+                price: 599,
+                category: "men",
+                subCategory: "shirts",
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 5,
+                name: "Men's Vintage T-Shirt",
+                price: 399,
+                category: "men",
+                subCategory: "tshirts",
+                sizes: ["S", "M", "L", "XL"],
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 6,
+                name: "Leather Boots",
+                price: 1599,
+                category: "footwear",
+                subCategory: "boots",
+                sizes: ["7", "8", "9", "10"],
+                image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 7,
+                name: "Running Sneakers",
+                price: 899,
+                category: "footwear",
+                subCategory: "sneakers",
+                sizes: ["6", "7", "8", "9", "10"],
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+          
+            {
+                id: 9,
+                name: "Vintage Watch",
+                price: 1899,
+                category: "accessories",
+                subCategory: "watches",
+                sizes: [],
+                image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            },
+            {
+                id: 10,
+                name: "Retro Radio",
+                price: 799,
+                category: "electronics",
+                subCategory: "audio",
+                sizes: [],
+                image: "https://images.unsplash.com/photo-1589254065878-42c9da997008?w=400",
+                brand: "MAZE Collection",
+                shopType: "maze",
+                seller: "MAZE Official"
+            }
+        ];
+
+        // State
+        let allProducts = [];
+        let currentCategory = 'all';
+        let currentShopFilter = 'all';
+        let currentSort = 'newest';
+        let searchTerm = '';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            updateSellerBanner();
+        });
+
+        // Load all products (MAZE + Seller products)
+        function loadProducts() {
+            // Get seller products from localStorage
+            const sellerProducts = JSON.parse(localStorage.getItem('exploreProducts')) || [];
+            
+            // Add seller type to each product
+            const sellerItems = sellerProducts.map(product => ({
+                ...product,
+                shopType: 'seller',
+                seller: product.shopName || 'Seller Shop',
+                isSellerProduct: true
+            }));
+            
+            // Combine with MAZE products
+            allProducts = [...mazeProducts, ...sellerItems];
+            
+            // Apply filters and display
+            applyFilters();
+        }
+
+        // Update seller banner
+        function updateSellerBanner() {
+            const sellerProducts = JSON.parse(localStorage.getItem('exploreProducts')) || [];
+            const banner = document.getElementById('sellerBanner');
+            const countSpan = document.getElementById('sellerCount');
+            
+            if (sellerProducts.length > 0) {
+                banner.style.display = 'flex';
+                countSpan.textContent = `${sellerProducts.length} products added by shop owners`;
+            } else {
+                banner.style.display = 'none';
+            }
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.textContent.toLowerCase() === category || 
+                    (category === 'all' && tab.textContent === 'All'));
+            });
+            
+            applyFilters();
+        }
+
+        // Apply all filters
+        function applyFilters() {
+            currentShopFilter = document.getElementById('shopFilter').value;
+            currentSort = document.getElementById('sortFilter').value;
+            searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = [...allProducts];
+            
+            // Apply category filter
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            // Apply shop filter
+            if (currentShopFilter === 'maze') {
+                filtered = filtered.filter(p => p.shopType === 'maze');
+            } else if (currentShopFilter === 'sellers') {
+                filtered = filtered.filter(p => p.shopType === 'seller');
+            }
+            
+            // Apply search filter
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    (p.seller && p.seller.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Apply sorting
+            if (currentSort === 'price-low') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (currentSort === 'price-high') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else {
+                // Newest first (by id for demo)
+                filtered.sort((a, b) => b.id - a.id);
+            }
+            
+            displayProducts(filtered);
+        }
+
+        // Display products
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            
+            if (products.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-products">
+                        <i class="fas fa-box-open"></i>
+                        <h3>No products found</h3>
+                        <p>Be the first to add products to this category!</p>
+                        <a href="sell.html" class="sell-now-btn">
+                            <i class="fas fa-store"></i> Start Selling
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = products.map(product => `
+                <div class="product-card" onclick="viewProduct(${product.id})">
+                    <div class="product-image">
+                        <img src="${product.image || 'https://via.placeholder.com/400'}" alt="${product.name}">
+                        ${product.shopType === 'seller' ? `
+                            <div class="seller-tag">
+                                <i class="fas fa-store"></i> Seller
+                            </div>
+                            <div class="shop-name">
+                                <i class="fas fa-user"></i> ${product.seller || 'Shop'}
+                            </div>
+                        ` : ''}
+                        <div class="product-actions" onclick="event.stopPropagation()">
+                            <button class="action-btn" onclick="addToCart(${product.id})">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="action-btn" onclick="addToWishlist(${product.id})">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">₹${product.price}</p>
+                        ${product.shopType === 'seller' ? `
+                            <div class="product-seller">
+                                <i class="fas fa-store"></i> ${product.seller}
+                            </div>
+                        ` : ''}
+                        ${product.sizes && product.sizes.length > 0 ? `
+                            <div class="product-sizes">
+                                ${product.sizes.map(size => `
+                                    <span class="size-tag">${size}</span>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // View product details
+        function viewProduct(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (product) {
+                // Store product in session for detail page
+                sessionStorage.setItem('currentProduct', JSON.stringify(product));
+                window.location.href = `product-detail.html?id=${productId}`;
+            }
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const cartItem = {
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                quantity: 1,
+                seller: product.seller
+            };
+            
+            cart.push(cartItem);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            
+            showToast('Added to cart!');
+        }
+
+        // Add to wishlist
+        function addToWishlist(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            
+            let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            // Check if already in wishlist
+            if (!wishlist.some(item => item.id === product.id)) {
+                const wishlistItem = {
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    seller: product.seller
+                };
+                
+                wishlist.push(wishlistItem);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                showToast('Added to wishlist!');
+            } else {
+                showToast('Already in wishlist!', 'error');
+            }
+        }
+
+        // Show toast
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Listen for storage events (when new products are added from sell page)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'exploreProducts') {
+                loadProducts();
+                updateSellerBanner();
+            }
+        });
+
+        // Also check for new products every 2 seconds
+        setInterval(function() {
+            const newProducts = JSON.parse(localStorage.getItem('exploreProducts')) || [];
+            const currentSellerCount = allProducts.filter(p => p.shopType === 'seller').length;
+            
+            if (newProducts.length !== currentSellerCount) {
+                loadProducts();
+                updateSellerBanner();
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAZE - Where Every Turn Finds Treasure</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0c1f;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #6b8cff, #a855f7);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-30px) translateX(-10px); }
+            75% { transform: translateY(-10px) translateX(20px); }
+        }
+
+        /* 3D Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 20px;
+            margin: 20px 30px;
+            border-radius: 60px;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: all 0.3s;
+        }
+
+        .navbar:hover {
+            transform: perspective(1000px) rotateX(0deg);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* 3D Logo */
+        .logo {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-5px) rotateY(5deg); }
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .logo h1::after {
+            content: 'MAZE';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: blur(10px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .logo span {
+            font-size: 0.8rem;
+            color: #666;
+            font-style: italic;
+            letter-spacing: 2px;
+            display: block;
+            text-align: right;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: all 0.3s;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .sell-link {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white !important;
+            padding: 8px 20px !important;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sell-link:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        /* User Menu */
+        .user-menu {
+            position: relative;
+        }
+
+        .user-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .user-menu:hover .user-icon {
+            transform: scale(1.1) rotate(360deg);
+            border-color: white;
+            box-shadow: 0 0 20px #667eea;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 120%;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 1rem;
+            min-width: 220px;
+            display: none;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: dropdown 0.3s ease;
+            transform-origin: top;
+            z-index: 1000;
+        }
+
+        @keyframes dropdown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .user-dropdown a, .user-dropdown button {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            text-decoration: none;
+            color: #333;
+            border-radius: 15px;
+            transition: all 0.3s;
+            width: 100%;
+            border: none;
+            background: none;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .user-dropdown a i, .user-dropdown button i {
+            width: 20px;
+            color: #667eea;
+        }
+
+        .user-dropdown a:hover, .user-dropdown button:hover {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            transform: translateX(5px);
+        }
+
+        .user-dropdown hr {
+            margin: 0.8rem 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+        }
+
+        .user-info {
+            padding: 0.5rem;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-info strong {
+            display: block;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .user-info small {
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated Treasure Chest */
+        .treasure-chest {
+            position: absolute;
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(135deg, #8b4513, #654321);
+            border-radius: 20px 20px 0 0;
+            animation: chestFloat 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .treasure-chest::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            width: 110px;
+            height: 40px;
+            background: linear-gradient(135deg, #a0522d, #8b4513);
+            border-radius: 10px 10px 0 0;
+            transform-origin: bottom;
+            animation: chestOpen 3s ease-in-out infinite;
+        }
+
+        .treasure-chest::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 60px;
+            width: 30px;
+            height: 15px;
+            background: #ffd700;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #ffd700;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes chestFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes chestOpen {
+            0%, 100% { transform: rotateX(0deg); }
+            50% { transform: rotateX(20deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Floating 3D Cards */
+        .floating-card {
+            position: absolute;
+            width: 200px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: rotateY(20deg) rotateX(10deg);
+            animation: cardFloat 6s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-card:nth-child(3) {
+            top: 30%;
+            right: 15%;
+            animation-delay: 4s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: rotateY(20deg) rotateX(10deg) translateY(0); }
+            50% { transform: rotateY(25deg) rotateX(15deg) translateY(-30px); }
+        }
+
+        .card-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .card-content {
+            padding: 1rem;
+            color: white;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            animation: contentFadeIn 1s ease;
+        }
+
+        @keyframes contentFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #f0f0f0, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,255,255,0.3);
+            position: relative;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255,255,255,0.3); }
+            50% { text-shadow: 0 0 50px rgba(102,126,234,0.5); }
+        }
+
+        .hero-content h1::before {
+            content: 'MAZE';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            color: #667eea;
+            filter: blur(20px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .hero-content p {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-content p::before,
+        .hero-content p::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffd700;
+            opacity: 0.5;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        .hero-content p::before {
+            left: -40px;
+        }
+
+        .hero-content p::after {
+            right: -40px;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.5; transform: translateY(-50%) scale(1); }
+            50% { opacity: 1; transform: translateY(-50%) scale(1.5); }
+        }
+
+        /* 3D Button */
+        .btn {
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn i {
+            margin-left: 0.5rem;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+        }
+
+        .section-title::before {
+            left: -70px;
+        }
+
+        .section-title::after {
+            right: -70px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(0);
+            transition: all 0.3s;
+            animation: cardAppear 0.5s ease;
+            animation-fill-mode: both;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            position: relative;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: 0 0 20px #667eea; }
+            50% { box-shadow: 0 0 40px #764ba2; }
+        }
+
+        .feature-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: inherit;
+            filter: blur(10px);
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 4rem 2rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-card {
+            position: relative;
+            height: 300px;
+            border-radius: 30px;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateY(0deg);
+            transition: all 0.5s;
+            animation: categoryAppear 0.5s ease;
+            animation-fill-mode: both;
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.3s; }
+        .category-card:nth-child(4) { animation-delay: 0.4s; }
+        .category-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes categoryAppear {
+            from {
+                opacity: 0;
+                transform: perspective(1000px) rotateY(20deg) translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: perspective(1000px) rotateY(0deg) translateX(0);
+            }
+        }
+
+        .category-card:hover {
+            transform: perspective(1000px) rotateY(5deg) scale(1.05);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+
+        .category-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.1);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            transform: translateY(0);
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .category-overlay {
+            transform: translateY(-10px);
+        }
+
+        .category-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .category-overlay p {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: testimonialAppear 0.5s ease;
+            animation-fill-mode: both;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+        @keyframes testimonialAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 8rem;
+            color: rgba(102, 126, 234, 0.2);
+            font-family: serif;
+        }
+
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #667eea;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        .rating {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, #764ba2, #667eea, transparent);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, transparent);
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #667eea;
+            transform: translateY(-5px) rotate(360deg);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .navbar {
+                margin: 10px;
+                border-radius: 30px;
+            }
+            
+            .floating-card {
+                display: none;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    
+    <div class="particles">
+        <div class="particle" style="width: 5px; height: 5px; top: 20%; left: 10%;"></div>
+        <div class="particle" style="width: 8px; height: 8px; top: 50%; left: 80%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 3px; height: 3px; top: 80%; left: 30%; animation-delay: 4s;"></div>
+        <div class="particle" style="width: 6px; height: 6px; top: 30%; left: 90%; animation-delay: 6s;"></div>
+        <div class="particle" style="width: 10px; height: 10px; top: 70%; left: 20%; animation-delay: 8s;"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>MAZE</h1>
+                <span>where every turn finds treasure</span>
+            </div>
+           <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="sell.html" class="sell-link">
+        <i class="fas fa-store"></i> Start Shop
+    </a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="cart.html">Cart</a>
+    <!-- ADD THIS LINE FOR ADMIN -->
+    <a href="admin-login.html" class="admin-link">
+        <i class="fas fa-crown"></i> Admin
+    </a>
+    <!-- End of admin link -->
+    <div class="user-menu" id="userMenu">
+        <div class="user-icon" id="userIcon">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="user-dropdown" id="userDropdown">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <!-- Floating 3D Cards -->
+        <div class="floating-card">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" alt="Jacket" class="card-image">
+            <div class="card-content">
+                <h4>Vintage Jacket</h4>
+                <p>₹1,299</p>
+            </div>
+        </div>
+        
+        <div class="floating-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" alt="Shoes" class="card-image">
+            <div class="card-content">
+                <h4>Running Shoes</h4>
+                <p>₹899</p>
+            </div>
+        </div>
+        
+        <div class="floating-card">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200" alt="Watch" class="card-image">
+            <div class="card-content">
+                <h4>Vintage Watch</h4>
+                <p>₹1,899</p>
+            </div>
+        </div>
+
+        <!-- Treasure Chest Animation -->
+        <div class="treasure-chest" style="top: 30%; left: 15%;"></div>
+        <div class="treasure-chest" style="bottom: 30%; right: 15%; width: 100px; height: 80px;"></div>
+
+        <div class="hero-content">
+            <h1>MAZE</h1>
+            <p>where every turn finds treasure</p>
+            <a href="explore.html" class="btn">
+                Start Exploring <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <section class="features">
+        <h2 class="section-title">Why Choose MAZE?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>2-4 business days across India</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Quality Check</h3>
+                <p>100% verified thrift items</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h3>Easy Returns</h3>
+                <p>7-day return policy</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>Best Prices</h3>
+                <p>Affordable treasure finds</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="window.location.href='explore.html?category=women'">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400" alt="Women" class="category-image">
+                <div class="category-overlay">
+                    <h3>Women</h3>
+                    <p>500+ items</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='explore.html?category=men'">
+                <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=400" alt="Men" class="category-image">
+                <div class="category-overlay">
+                    <h3>Men</h3>
+                    <p>400+ items</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='explore.html?category=footwear'">
+                <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400" alt="Footwear" class="category-image">
+                <div class="category-overlay">
+                    <h3>Footwear</h3>
+                    <p>200+ items</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='explore.html?category=accessories'">
+                <img src="https://images.unsplash.com/photo-1523779105320-d1cd346ff52b?w=400" alt="Accessories" class="category-image">
+                <div class="category-overlay">
+                    <h3>Accessories</h3>
+                    <p>300+ items</p>
+                </div>
+            </div>
+            <div class="category-card" onclick="window.location.href='explore.html?category=electronics'">
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=400" alt="Electronics" class="category-image">
+                <div class="category-overlay">
+                    <h3>Electronics</h3>
+                    <p>100+ items</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Treasure Hunters Love Us</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Sarah" class="testimonial-img">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Found the most amazing vintage jacket! The quality is impeccable and shipping was super fast. MAZE is my new favorite thrift store!"</p>
+                <h4 class="testimonial-author">- Sarah Johnson</h4>
+            </div>
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Michael" class="testimonial-img">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"Great collection of vintage sneakers! The prices are unbeatable and everything is in excellent condition. Highly recommended!"</p>
+                <h4 class="testimonial-author">- Michael Chen</h4>
+            </div>
+            <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Priya" class="testimonial-img">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The website is so easy to navigate and I found some unique pieces I couldn't find anywhere else. Love the treasure hunt experience!"</p>
+                <h4 class="testimonial-author">- Priya Patel</h4>
+            </div>
+             <div class="testimonial-card">
+                <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Priya" class="testimonial-img">
+                <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The website is so easy to navigate and I found some unique pieces I couldn't find anywhere else. Love the treasure hunt experience!"</p>
+                <h4 class="testimonial-author">- Hari</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About MAZE</h3>
+                <p>Your premier destination for unique thrift finds. Every item has a story waiting to be discovered.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a>
+                <a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a>
+                <a href="faq.html"><i class="fas fa-chevron-right"></i> FAQ</a>
+                <a href="terms.html"><i class="fas fa-chevron-right"></i> Terms of Service</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-phone"></i> +91 1234567890</p>
+                <p><i class="fas fa-envelope"></i> info@mazethrift.com</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MAZE Thrift Store. All rights reserved. | Designed with <i class="fas fa-heart" style="color: #ff4444;"></i> for treasure hunters</p>
+        </div>
+    </footer>
+
+    <script>
+        // User Menu Functionality
+        function updateUserMenu() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const dropdown = document.getElementById('userDropdown');
+            const userIcon = document.getElementById('userIcon');
+            
+            if (currentUser) {
+                // User is logged in
+                userIcon.innerHTML = `<i class="fas fa-user-circle"></i>`;
+                dropdown.innerHTML = `
+                    <div class="user-info">
+                        <strong>${currentUser.name || 'User'}</strong>
+                        <small>${currentUser.email}</small>
+                    </div>
+                    <a href="sell.html"><i class="fas fa-store"></i> Start Shop</a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+                    <hr>
+                    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                `;
+            } else {
+                // User is not logged in
+                userIcon.innerHTML = `<i class="fas fa-user"></i>`;
+                dropdown.innerHTML = `
+                    <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    <hr>
+                    <a href="sell.html"><i class="fas fa-store"></i> Start Shop</a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist</a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart</a>
+                `;
+            }
+        }
+
+        // Toggle dropdown
+        document.getElementById('userIcon').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            document.getElementById('userDropdown').style.display = 'none';
+        });
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            updateUserMenu();
+            window.location.href = 'index.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserMenu();
+            
+            // Create some test users if none exist (optional)
+            if (!localStorage.getItem('users')) {
+                const testUsers = [
+                    {
+                        id: 1,
+                        name: "Test User",
+                        email: "test@example.com",
+                        password: "password123",
+                        joined: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        name: "Demo User",
+                        email: "demo@example.com",
+                        password: "demo123",
+                        joined: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('users', JSON.stringify(testUsers));
+                console.log('Test users created! Use test@example.com / password123');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect on floating cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.floating-card');
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+            
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 20;
+                const x = mouseX * speed;
+                const y = mouseY * speed;
+                card.style.transform = `rotateY(${20 + x}deg) rotateX(${10 + y}deg) translateY(${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Backend files
+api/
+*.php
+
+# Dependencies and secrets
+node_modules/
+.env
+.env.*
+
+# System files
+.DS_Store
+*.log
+*.jpeg

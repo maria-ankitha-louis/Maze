@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequently Asked Questions - ThriftStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #fafafa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #667eea 100%);
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 5%;
+        }
+
+        /* Search Section */
+        .search-section {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(39, 174, 96, 0.2);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            padding: 0.8rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            background: #219a52;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-tab:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .category-tab.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        /* FAQ Sections */
+        .faq-section {
+            margin-bottom: 3rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+            display: inline-block;
+        }
+
+        /* FAQ Items */
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin: 0;
+            padding-right: 2rem;
+        }
+
+        .faq-question .icon {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: 300;
+            transition: transform 0.3s;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .faq-item.active .faq-question {
+            background: #f8f9fa;
+        }
+
+        .faq-item.active .faq-question .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            padding: 0 2rem;
+            background: #f8f9fa;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem 2rem;
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            color: #666;
+        }
+
+        .no-results p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .no-results .suggestion {
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Contact Note */
+        .contact-note {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .contact-note p {
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .contact-note a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-note a:hover {
+            text-decoration: underline;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            border: none;
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #219a52;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .search-box input {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .search-box button {
+                position: relative;
+                right: 0;
+                top: 0;
+                width: 100%;
+                margin-top: 0.5rem;
+                padding: 0.8rem;
+            }
+
+            .category-tabs {
+                gap: 0.5rem;
+            }
+
+            .category-tab {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .faq-question {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .faq-question h3 {
+                font-size: 1rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 2rem 4%;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .faq-question {
+                padding: 1rem;
+            }
+
+            .faq-question h3 {
+                font-size: 0.95rem;
+                padding-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Frequently Asked Questions</h1>
+        <p>Find answers to common questions about shopping, selling, and sustainability at ThriftStore</p>
+    </section>
+
+    <!-- Search Section -->
+    <div class="container">
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search your question...">
+                <button onclick="searchFAQ()">🔍 Search</button>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs">
+            <button class="category-tab active" onclick="filterByCategory('all')">All Questions</button>
+            <button class="category-tab" onclick="filterByCategory('shopping')">Shopping</button>
+            <button class="category-tab" onclick="filterByCategory('selling')">Selling</button>
+            <button class="category-tab" onclick="filterByCategory('shipping')">Shipping</button>
+            <button class="category-tab" onclick="filterByCategory('returns')">Returns</button>
+            <button class="category-tab" onclick="filterByCategory('sustainability')">Sustainability</button>
+        </div>
+
+        <!-- Shopping FAQ Section -->
+        <div id="shopping" class="faq-section" data-category="shopping">
+            <h2 class="section-title">🛍️ Shopping</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How do I place an order?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Placing an order is easy! Simply browse our products, select the items you want, choose your size, and add them to cart. When you're ready, proceed to checkout, enter your delivery address, select a payment method, and confirm your order. You'll receive a confirmation email once your order is placed.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What payment methods do you accept?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We accept multiple payment methods for your convenience:
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li>Credit/Debit Cards (Visa, Mastercard, American Express)</li>
+                        <li>Net Banking</li>
+                        <li>Google Pay (UPI)</li>
+                        <li>Cash on Delivery (COD) - Available for select locations</li>
+                    </ul>
+                    All payments are secure and encrypted.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How can I track my order?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Once your order is shipped, you'll receive a tracking number via email and SMS. You can use this tracking number on our website or the courier partner's website to track your package in real-time. You can also view your order status by logging into your account and visiting the "My Orders" section.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Are the items authentic?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! We take authenticity very seriously. All items listed on ThriftStore are carefully curated and verified by our team. Sellers are required to provide detailed photos and descriptions, and we have a strict policy against counterfeit items. If you ever receive an item that doesn't match its description, our buyer protection policy has you covered.
+                </div>
+            </div>
+        </div>
+
+        <!-- Selling FAQ Section -->
+        <div id="selling" class="faq-section" data-category="selling">
+            <h2 class="section-title">💰 Selling</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How do I sell items on ThriftStore?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    To start selling, create a seller account, then click on "Start Selling" in your dashboard. You'll need to provide clear photos of your items, accurate descriptions, set your price, and specify condition, size, and category. Once approved by our team, your items will be listed on the platform.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What are the selling fees?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We charge a small commission of 10% on each successful sale to cover platform maintenance, payment processing, and customer support. There are no listing fees or hidden charges. You keep 90% of the sale price!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How do I get paid?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Once your item is sold and delivered, the payment will be credited to your ThriftStore wallet within 2-3 business days. You can then withdraw the amount to your bank account or keep it in your wallet for future purchases. Withdrawals are processed within 1-2 business days.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What items can I sell?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    You can sell pre-loved clothing, accessories, shoes, and bags that are in good condition. Items should be clean, without major defects, and authentically represented. We do not allow counterfeit items, damaged goods, or items that don't meet our quality standards.
+                </div>
+            </div>
+        </div>
+
+        <!-- Shipping FAQ Section -->
+        <div id="shipping" class="faq-section" data-category="shipping">
+            <h2 class="section-title">📦 Shipping</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How much does shipping cost?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Shipping costs vary based on the seller's location and your delivery address. The shipping fee is calculated at checkout and displayed before you confirm your order. We also offer free shipping on orders above ₹999!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How long does shipping take?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Standard shipping typically takes 3-7 business days depending on your location. Sellers usually ship within 1-2 business days of receiving the order. You'll receive updates via email and SMS throughout the shipping process.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Do you ship internationally?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Currently, we ship only within India. However, we're working on expanding internationally and hope to offer international shipping soon! Sign up for our newsletter to be notified when we launch globally.
+                </div>
+            </div>
+        </div>
+
+        <!-- Returns FAQ Section -->
+        <div id="returns" class="faq-section" data-category="returns">
+            <h2 class="section-title">🔄 Returns & Refunds</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What is your return policy?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We offer a 7-day return policy from the date of delivery. If you're not satisfied with your purchase, you can request a return. Items must be unused, in original condition, and with all tags attached. Some items (like intimate apparel) are non-returnable for hygiene reasons.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How do I initiate a return?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    To initiate a return, go to "My Orders" in your account, select the item you want to return, and click on "Request Return". Fill in the reason for return and submit. Once approved, you'll receive instructions on how to ship the item back. The refund will be processed within 5-7 business days after we receive the returned item.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What if I receive a damaged item?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We're sorry to hear that! If you receive a damaged or incorrect item, please contact us within 48 hours of delivery. Take clear photos of the damage and email them to support@thriftstore.com with your order number. We'll arrange a replacement or full refund, including return shipping costs.
+                </div>
+            </div>
+        </div>
+
+        <!-- Sustainability FAQ Section -->
+        <div id="sustainability" class="faq-section" data-category="sustainability">
+            <h2 class="section-title">🌱 Sustainability</h2>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How does thrifting help the environment?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Thrifting is one of the most sustainable ways to shop! By buying second-hand, you're extending the life of clothing and keeping them out of landfills. The fashion industry is responsible for 10% of global carbon emissions. Every thrifted item saves approximately 2,700 liters of water compared to buying new!
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What is ThriftStore doing to be sustainable?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    We're committed to sustainability beyond just thrifting. We use eco-friendly packaging, offset our carbon emissions, and partner with tree-planting organizations. For every 10 items sold on our platform, we plant one tree. We also educate our community about sustainable fashion through blog posts and social media.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How can I make my thrifted items last longer?</h3>
+                    <span class="icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    Great question! To extend the life of your thrifted finds: wash them in cold water, air dry when possible, store properly, and mend small damages promptly. Follow our blog for detailed care guides for different fabrics. Remember, the most sustainable garment is the one you already own!
+                </div>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="no-results" style="display: none;">
+            <p>😕 No matching questions found</p>
+            <p class="suggestion" onclick="resetSearch()">Clear search and browse all questions</p>
+        </div>
+
+        <!-- Simple Contact Note -->
+        <div class="contact-note">
+            <p>📧 Still have questions? Email us at <a href="mailto:support@thriftstore.com">support@thriftstore.com</a></p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; color: #666;">We typically respond within 24 hours on weekdays</p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" onclick="scrollToTop()" id="backToTop">↑</button>
+
+    <script>
+        // Toggle FAQ accordion
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            faqItem.classList.toggle('active');
+            
+            // Close other open FAQs
+            const allFaqs = document.querySelectorAll('.faq-item');
+            allFaqs.forEach(item => {
+                if (item !== faqItem && item.classList.contains('active')) {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            // Update active tab
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide sections
+            const sections = document.querySelectorAll('.faq-section');
+            if (category === 'all') {
+                sections.forEach(section => {
+                    section.style.display = 'block';
+                });
+            } else {
+                sections.forEach(section => {
+                    if (section.dataset.category === category) {
+                        section.style.display = 'block';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            }
+
+            // Reset search
+            document.getElementById('searchInput').value = '';
+            document.getElementById('noResults').style.display = 'none';
+        }
+
+        // Search functionality
+        function searchFAQ() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            const faqItems = document.querySelectorAll('.faq-item');
+            const sections = document.querySelectorAll('.faq-section');
+            let hasResults = false;
+
+            if (searchTerm === '') {
+                // Show all sections and items
+                sections.forEach(section => section.style.display = 'block');
+                faqItems.forEach(item => item.style.display = 'block');
+                document.getElementById('noResults').style.display = 'none';
+                return;
+            }
+
+            // Hide all sections first
+            sections.forEach(section => section.style.display = 'none');
+            
+            // Search through FAQ items
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question h3').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    // Show the section containing this item
+                    const section = item.closest('.faq-section');
+                    if (section) {
+                        section.style.display = 'block';
+                    }
+                    item.style.display = 'block';
+                    hasResults = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Show no results message if needed
+            document.getElementById('noResults').style.display = hasResults ? 'none' : 'block';
+        }
+
+        // Reset search
+        function resetSearch() {
+            document.getElementById('searchInput').value = '';
+            document.querySelectorAll('.faq-section').forEach(section => {
+                section.style.display = 'block';
+            });
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.style.display = 'block';
+            });
+            document.getElementById('noResults').style.display = 'none';
+            
+            // Reset active tab to 'All'
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.textContent.includes('All')) {
+                    tab.classList.add('active');
+                }
+            });
+        }
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchFAQ();
+            }
+        });
+
+        // Back to Top functionality
+        window.onscroll = function() {
+            const backToTop = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Auto-open FAQ if linked with anchor
+        window.addEventListener('load', function() {
+            if (window.location.hash) {
+                const id = window.location.hash.substring(1);
+                const element = document.getElementById(id);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    // Open first FAQ in that section
+                    const firstFaq = element.querySelector('.faq-item');
+                    if (firstFaq) {
+                        setTimeout(() => {
+                            firstFaq.classList.add('active');
+                        }, 500);
+                    }
+                }
+            }
+        });
+
+        // Add smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
